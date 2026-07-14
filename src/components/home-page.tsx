@@ -29,6 +29,12 @@ const Architecture = dynamic(() =>
 const Skills = dynamic(() =>
   import("@/components/sections/skills").then((m) => m.Skills),
 );
+const Education = dynamic(() =>
+  import("@/components/sections/education").then((m) => m.Education),
+);
+const Awards = dynamic(() =>
+  import("@/components/sections/awards").then((m) => m.Awards),
+);
 const Achievements = dynamic(() =>
   import("@/components/sections/achievements").then((m) => m.Achievements),
 );
@@ -52,6 +58,8 @@ export function HomePage() {
         <Architecture />
         <Skills />
         <Achievements />
+        <Education />
+        <Awards />
         <Contact />
       </main>
       <BackToTop />

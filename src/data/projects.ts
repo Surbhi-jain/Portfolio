@@ -15,12 +15,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "voice-support",
-    title: "Microservices Voice Support Platform",
+    title: "AI-Powered Voice Support Platform",
     featured: true,
     overview:
-      "Real-time voice customer support platform with STT → processing → TTS pipeline serving browser-based conversations at sub-second latency.",
+      "Real-time, browser-based voice customer support with a concurrent STT → processing → TTS pipeline delivering sub-second conversations.",
     architecture:
-      "3-service microservices: Next.js frontend, Hono/Node.js API gateway, Python processing service with WebSocket streaming and document retrieval layer.",
+      "3-service microservices platform: Next.js frontend, Hono/Node.js API gateway, and a Python processing service — communicating over REST + WebSocket with a document retrieval layer for context.",
     techStack: [
       "Next.js",
       "Hono",
@@ -28,7 +28,6 @@ export const projects: Project[] = [
       "Python",
       "WebSocket",
       "REST",
-      "PostgreSQL",
     ],
     challenges: [
       "Low-latency bidirectional audio streaming in the browser",
@@ -36,60 +35,58 @@ export const projects: Project[] = [
       "Accurate retrieval over markdown/PDF knowledge bases",
     ],
     solution: [
-      "REST + WebSocket communication with async processing pipeline",
-      "OpenAPI-driven contract testing and API mocking",
-      "RAG layer over structured documentation for context-aware responses",
+      "Concurrent STT → processing → TTS pipeline on a real-time streaming architecture",
+      "REST + WebSocket API contracts for decoupled, independently deployable services",
+      "Document retrieval layer over markdown/PDF sources for context-aware responses",
     ],
     impact: [
       "<1s end-to-end conversation latency",
-      "~35% improvement in answer accuracy",
+      "~35% improvement in response accuracy",
       "Fully decoupled services enabling independent deployment",
     ],
     github: "https://github.com/Surbhi-jain/voice-customer-support-system",
   },
   {
     id: "hydroponics",
-    title: "IoT Automated Hydroponics System",
-    badge: "PAN IIT Winner · Top 10 Global",
+    title: "IoT Smart Agriculture Automation Platform",
+    badge: "Winner · PAN IIT Global Hackathon 2023",
     overview:
-      "End-to-end IoT control system processing live sensor streams to automate nutrient delivery with remote monitoring dashboard.",
+      "End-to-end IoT backend ingesting live streams from 5+ sensors to automate nutrient delivery, with a scalable remote monitoring dashboard.",
     architecture:
-      "Edge sensors → data pipeline → rule-based decision engine → actuator control → cloud dashboard for real-time monitoring.",
+      "Edge sensors → real-time data pipeline → rule-based decision engine → actuator control → cloud dashboard for live monitoring.",
     techStack: [
       "IoT Sensors",
       "Python",
-      "MQTT",
-      "React",
       "Rule Engine",
-      "Time-series DB",
+      "Real-time Pipeline",
+      "Dashboard",
     ],
     challenges: [
-      "Real-time processing from 5+ heterogeneous sensors",
+      "Real-time ingestion from 5+ heterogeneous sensors (pH, moisture, temperature)",
       "Reliable automation under variable environmental conditions",
       "Remote monitoring with minimal latency",
     ],
     solution: [
       "Rule-based decision logic with configurable thresholds",
-      "Streaming data pipeline with anomaly detection",
-      "Responsive dashboard for live system state",
+      "Real-time streaming data pipeline for continuous automation",
+      "Scalable remote monitoring dashboard for live system state",
     ],
     impact: [
-      "Top 10 globally among 100+ PAN IIT teams",
-      "Automated nutrient delivery across pH, moisture, temperature",
-      "Full remote observability of hydroponics system",
+      "Won among 100+ PAN IIT teams (Global Hackathon 2023)",
+      "Automated nutrient delivery across pH, moisture & temperature",
+      "Full remote observability of the hydroponics system",
     ],
   },
   {
     id: "circuit-breaker",
     title: "Multi-Tenant Circuit Breaker Service",
     overview:
-      "Production circuit breaker implementation for a multi-tenant Java cloud service on SAP BTP, eliminating thread-pool starvation during outages.",
+      "Production circuit breaker for a multi-tenant Java cloud service on SAP BTP, eliminating thread-pool starvation during downstream outages.",
     architecture:
-      "Client → API Gateway → Circuit Breaker Proxy → Microservices → PostgreSQL, with health checks and fallback responses.",
+      "Client → API Gateway → Circuit Breaker Proxy → Microservices → PostgreSQL, with health checks, per-tenant isolation, and cached fallbacks.",
     techStack: [
       "Java",
       "Spring Boot",
-      "Resilience4j",
       "PostgreSQL",
       "SAP BTP",
       "Dynatrace",

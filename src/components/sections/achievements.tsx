@@ -86,7 +86,7 @@ export function Achievements() {
               suffix={item.suffix}
               label={item.label}
               description={item.description}
-              decimals={"decimals" in item ? item.decimals : 0}
+              decimals={"decimals" in item ? Number(item.decimals) : 0}
             />
           ))}
         </div>

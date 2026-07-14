@@ -1,75 +1,76 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { skills } from "@/data/profile";
+import {
+  Code2,
+  Boxes,
+  Server,
+  Database,
+  Network,
+  Cloud,
+  TestTube,
+} from "lucide-react";
+import { skillGroups } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/section-heading";
 
+const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  Languages: Code2,
+  Frameworks: Boxes,
+  Backend: Server,
+  Databases: Database,
+  "Distributed Systems": Network,
+  "Cloud & DevOps": Cloud,
+  "Testing & Observability": TestTube,
+};
+
 export function Skills() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) return;
-
-    let animationId: number;
-    let offset = 0;
-
-    const animate = () => {
-      offset += 0.2;
-      container.style.transform = `translateY(${Math.sin(offset * 0.01) * 5}px)`;
-      animationId = requestAnimationFrame(animate);
-    };
-
-    animationId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationId);
-  }, []);
-
   return (
     <section id="skills" className="relative overflow-hidden px-6 py-32 lg:py-40">
-      <div className="mx-auto max-w-7xl">
+      <div
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[150px]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Skills"
           title="Technology Stack"
-          description="The tools and platforms I use to build production-grade backend systems."
+          description="The languages, frameworks, and platforms I use to build production-grade backend systems."
           align="center"
         />
 
-        <div ref={containerRef} className="relative mx-auto max-w-4xl">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {skills.map((skill, index) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group, index) => {
+            const Icon = categoryIcons[group.category] ?? Boxes;
+            return (
               <motion.div
-                key={skill}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.05,
-                  type: "spring",
-                  stiffness: 200,
-                }}
-                whileHover={{
-                  scale: 1.08,
-                  boxShadow: "0 0 30px rgba(245, 158, 11, 0.2)",
-                }}
-                className="group relative cursor-default"
-                style={{
-                  animationDelay: `${index * 0.3}s`,
-                }}
+                key={group.category}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="glow-border group rounded-2xl border border-white/[0.06] bg-card/60 p-6 backdrop-blur-xl transition-colors duration-500 hover:border-primary/20"
               >
-                <div className="rounded-full border border-white/10 bg-card/60 px-5 py-2.5 text-sm font-medium text-white/80 backdrop-blur-xl transition-all duration-300 group-hover:border-primary/40 group-hover:text-primary">
-                  {skill}
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-base font-semibold text-white">
+                    {group.category}
+                  </h3>
                 </div>
-                <div className="absolute inset-0 -z-10 rounded-full bg-primary/10 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/70 transition-colors duration-300 group-hover:border-primary/25 group-hover:text-white/90"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

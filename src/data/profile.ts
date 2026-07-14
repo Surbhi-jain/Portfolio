@@ -1,51 +1,51 @@
 export const aboutCards = [
   {
-    title: "5+ Years Experience",
+    title: "6.5+ Years Experience",
     description:
-      "Designing and shipping distributed, multi-tenant cloud services at enterprise scale.",
+      "Building high-performance, multi-tenant production backend services on cloud-native platforms.",
     icon: "clock",
   },
   {
     title: "Java & Spring Boot",
     description:
-      "Production-grade microservices with Spring MVC, Hibernate, JPA, and REST APIs.",
+      "Production-grade microservices with Spring Boot, Hibernate, JPA, and clean REST API design.",
     icon: "coffee",
   },
   {
-    title: "Kafka & Event Streaming",
+    title: "Distributed Systems",
     description:
-      "Asynchronous messaging patterns for resilient, decoupled distributed systems.",
-    icon: "zap",
+      "Resilient, concurrent services with circuit breakers, fault tolerance, and high availability.",
+    icon: "network",
   },
   {
-    title: "Redis Caching",
+    title: "PostgreSQL & Data",
     description:
-      "In-memory caching strategies that cut latency and reduce database load.",
+      "Connection pooling, query and index tuning that improved throughput by ~30%.",
     icon: "database",
   },
   {
-    title: "Docker & Kubernetes",
+    title: "Multi-Tenant Architecture",
     description:
-      "Containerized deployments with orchestration for cloud-native workloads.",
-    icon: "box",
-  },
-  {
-    title: "AWS & Cloud",
-    description:
-      "SAP BTP, Cloud Foundry, service brokers, and multi-tenant platform engineering.",
-    icon: "cloud",
-  },
-  {
-    title: "Microservices",
-    description:
-      "Fault-tolerant service decomposition with circuit breakers and API gateways.",
+      "Securely served 100+ enterprise tenants with strict isolation and zero data leakage.",
     icon: "layers",
   },
   {
-    title: "System Design",
+    title: "Security & mTLS",
     description:
-      "End-to-end architecture for high availability, security, and performance.",
-    icon: "network",
+      "mTLS authentication, OAuth2/JWT, and multi-tenant authorization done right.",
+    icon: "shield",
+  },
+  {
+    title: "SAP BTP & Cloud Foundry",
+    description:
+      "Cloud-native service brokers, automated provisioning, and CI/CD on SAP BTP.",
+    icon: "cloud",
+  },
+  {
+    title: "Production Debugging",
+    description:
+      "Root-cause analysis and 24-hour hotfixes under pressure with observability tooling.",
+    icon: "zap",
   },
 ] as const;
 
@@ -63,30 +63,60 @@ export const achievements = [
     description: "Zero cross-tenant data leakage",
   },
   {
-    value: 99.99,
-    suffix: "%",
-    label: "Availability",
-    description: "Fault-tolerant cloud services",
-    decimals: 2,
-  },
-  {
     value: 30,
     suffix: "%",
     label: "DB Throughput Gain",
     description: "Connection pooling & query tuning",
   },
+  {
+    value: 50,
+    suffix: "+",
+    label: "Integrations Shipped",
+    description: "Enterprise interfaces at Accenture",
+  },
 ] as const;
 
-export const skills = [
-  "Java",
-  "Spring Boot",
-  "Kafka",
-  "Redis",
-  "Docker",
-  "Kubernetes",
-  "AWS",
-  "PostgreSQL",
-  "ElasticSearch",
-  "REST APIs",
-  "System Design",
-] as const;
+export type SkillGroup = {
+  category: string;
+  items: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    category: "Languages",
+    items: ["Java", "Python", "JavaScript"],
+  },
+  {
+    category: "Frameworks",
+    items: ["Spring Boot", "Hibernate", "JPA", "Node.js"],
+  },
+  {
+    category: "Backend",
+    items: [
+      "REST APIs",
+      "Microservices",
+      "API Design",
+      "Multi-Tenant Architecture",
+      "mTLS",
+    ],
+  },
+  {
+    category: "Databases",
+    items: ["PostgreSQL", "SQL", "Query Optimization", "Index Tuning"],
+  },
+  {
+    category: "Distributed Systems",
+    items: ["Concurrency", "Fault Tolerance", "OAuth2 / JWT", "System Design"],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: ["SAP BTP", "Cloud Foundry", "CI/CD", "Git"],
+  },
+  {
+    category: "Testing & Observability",
+    items: ["Contract Testing", "API Mocking", "JMeter", "Dynatrace", "Sonar", "CodeQL"],
+  },
+];
+
+// Flat list kept for lightweight usages
+export const skills = skillGroups.flatMap((g) => g.items);

@@ -25,7 +25,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 2.4 }}
           className="mb-6 text-sm font-medium tracking-[0.3em] text-primary uppercase"
         >
-          Backend Engineer · Cloud Systems
+          Java · Spring Boot · Distributed Systems · Cloud
         </motion.p>
 
         <motion.h1
@@ -44,7 +44,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 2.7 }}
           className="mt-6 text-2xl font-medium text-white/80 md:text-3xl"
         >
-          Senior Backend Engineer
+          Backend Software Engineer · SAP Labs
         </motion.p>
 
         <motion.p
@@ -55,6 +55,25 @@ export function Hero() {
         >
           {SITE.tagline}
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 3.0 }}
+          className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-white/60"
+        >
+          {[
+            "6.5+ yrs experience",
+            "M.Tech · IIT Guwahati",
+            "100+ tenants served",
+            "SAP Labs",
+          ].map((item) => (
+            <span key={item} className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              {item}
+            </span>
+          ))}
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

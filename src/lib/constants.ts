@@ -1,9 +1,9 @@
 export const SITE = {
   name: "Surbhi Jain",
-  title: "Senior Backend Engineer",
+  title: "Backend Software Engineer",
   tagline:
-    "Building scalable distributed systems powering cloud applications.",
-  email: "jain.surbhi2112@gmail.com",
+    "Building high-performance, fault-tolerant, multi-tenant backend systems in Java, Spring Boot & the cloud.",
+  email: "sujainsu10@gmail.com",
   phone: "+91-7014700611",
   location: "Bengaluru, Karnataka",
   linkedin: "https://linkedin.com/in/surbhi2112",
@@ -17,7 +17,8 @@ export const NAV_LINKS = [
   { label: "Projects", href: "#projects" },
   { label: "Architecture", href: "#architecture" },
   { label: "Skills", href: "#skills" },
-  { label: "Impact", href: "#achievements" },
+  { label: "Education", href: "#education" },
+  { label: "Awards", href: "#awards" },
   { label: "Contact", href: "#contact" },
 ] as const;
 

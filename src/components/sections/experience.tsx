@@ -79,6 +79,11 @@ export function Experience() {
                           {exp.role}
                         </h3>
                         <p className="mt-1 text-primary">{exp.company}</p>
+                        {exp.subtitle && (
+                          <p className="mt-0.5 text-sm text-white/60">
+                            {exp.subtitle}
+                          </p>
+                        )}
                         {exp.location && (
                           <p className="mt-0.5 text-sm text-white/40">
                             {exp.location}

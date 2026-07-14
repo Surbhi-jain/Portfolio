@@ -4,6 +4,7 @@ export type Experience = {
   company: string;
   duration: string;
   location?: string;
+  subtitle?: string;
   technologies: string[];
   achievements: string[];
 };
@@ -14,7 +15,7 @@ export const experiences: Experience[] = [
     role: "Software Developer 2",
     company: "SAP Labs",
     duration: "Jul 2023 – Present",
-    location: "Bengaluru",
+    location: "Bengaluru, Karnataka",
     technologies: [
       "Java",
       "Spring Boot",
@@ -25,11 +26,11 @@ export const experiences: Experience[] = [
       "OpenAPI",
     ],
     achievements: [
-      "Designed Circuit Breaker pattern reducing failure-path latency by 99% (5-min timeout to sub-second fail-fast) across 100+ tenants.",
-      "Implemented connection pooling, Singleton EntityManagerFactory, and SQL index tuning — improving DB throughput ~30% and cutting API latency 200+ ms.",
-      "Built SAP BTP service broker with mTLS authentication, automating onboarding and reducing manual provisioning ~40%.",
-      "Resolved critical multi-tenant security defect; shipped production hotfix within 24 hours with zero data loss.",
-      "Developed API mocking & contract-testing tool from OpenAPI specs, reducing integration validation time ~50%.",
+      "Architected and implemented the Circuit Breaker pattern in a multi-tenant Java backend service, reducing failure-path latency by 99% (5-min timeout → sub-second fail-fast) and eliminating thread-pool starvation across 100+ tenants during downstream outages.",
+      "Optimized the PostgreSQL data-access layer via connection pooling, Singleton EntityManagerFactory, and SQL query/index tuning — improving database throughput by ~30% and cutting average REST API response time by 200+ ms.",
+      "Built a cloud-native multi-tenant service provisioning platform with mTLS authentication, automating tenant onboarding and reducing manual provisioning effort by ~40%.",
+      "Resolved a critical multi-tenant authorization defect exposing cross-tenant data by leading root-cause analysis and shipping a production hotfix within 24 hours, restoring tenant isolation with zero data loss.",
+      "Built an API mocking and OpenAPI contract-testing framework, enabling backend-independent validation and reducing integration test cycles by ~50% across feature teams.",
     ],
   },
   {
@@ -37,19 +38,19 @@ export const experiences: Experience[] = [
     role: "Application Development Analyst",
     company: "Accenture",
     duration: "Jan 2018 – Aug 2021",
-    location: "Client: AMPOL (CALTEX)",
+    subtitle: "Enterprise Integration Engineer",
+    location: "Client: AMPOL (previously CALTEX)",
     technologies: [
       "SAP PI/PO",
       "Integration Suite",
-      "REST/SOAP",
+      "REST / SOAP",
       "Middleware",
       "Dynatrace",
     ],
     achievements: [
-      "Designed, built, and tested 50+ SAP PI/PO integration interfaces across full lifecycle with 24×7 production support.",
-      "Connected 10+ enterprise systems via middleware, resolving 95%+ of incidents within SLA.",
-      "Built distributed cloud services improving resiliency during downstream failures.",
-      "Optimized APIs and integration mappings for high-throughput enterprise workloads.",
+      "Designed, implemented, and deployed 50+ enterprise integration interfaces connecting 10+ distributed systems via message-based middleware.",
+      "Owned the full lifecycle — mapping, prototyping, deployment, and 24×7 production support — resolving 95%+ of incidents within SLA.",
+      "Optimized integration mappings and APIs for high-throughput enterprise workloads across heterogeneous systems.",
     ],
   },
 ];
