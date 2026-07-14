@@ -1,5 +1,5 @@
-import { HomePage } from "@/components/home-page";
+import { TerminalPortfolio } from "@/components/terminal/terminal-portfolio";
 
 export default function Page() {
-  return <HomePage />;
+  return <TerminalPortfolio />;
 }
